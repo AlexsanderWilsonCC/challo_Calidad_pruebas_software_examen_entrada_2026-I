@@ -1,0 +1,12 @@
+name: class_diagram
+on: { workflow_dispatch: {} }
+jobs:
+  diagram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p docs/assets
+          echo "classDiagram
+User --> Ticket
+Event --> Ticket" > docs/assets/class-diagram.mmd

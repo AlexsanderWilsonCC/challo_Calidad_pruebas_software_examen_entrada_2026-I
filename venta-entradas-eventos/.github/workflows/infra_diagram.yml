@@ -1,0 +1,10 @@
+name: infra_diagram
+on: { workflow_dispatch: {} }
+jobs:
+  diagram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p docs/assets
+          echo "graph TD; A[GitHub Actions]-->B[Terraform]; B-->C[Azure Resources];" > docs/assets/infra.mmd
